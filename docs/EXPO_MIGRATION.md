@@ -77,3 +77,18 @@ SDK 59 is in beta as of this migration baseline; use the latest stable SDK 58 li
 ## Acceptance gates
 
 No migration phase is complete based on file creation alone. Each phase requires dependency installation, static checks, automated tests where applicable, and device verification for native behavior.
+
+## Native 3D compatibility risk discovered during M2 planning
+
+The SDK 58 GLView documentation recommends `expo-gl ~58.0.4` and supports Android/iOS. However, Expo's upstream issue #51543 documents a Three.js incompatibility: Expo GL WebGL2 contexts can satisfy `instanceof WebGLRenderingContext`, while Three.js r163+ rejects that check as WebGL 1. Expo maintainers reproduced it on Android and iOS; the upstream fix is recorded in the SDK 59 changelog.
+
+**Decision:** do not assume that installing `expo-gl` makes the existing Three.js r180 renderer work on SDK 58. Before porting the complete scene, create a minimal native rendering spike and validate the renderer-construction workaround or a compatible Expo renderer adapter on both Android and iOS. Keep any workaround isolated in one adapter, document why it exists, and remove it when the SDK 58-compatible fix is available. No global prototype patch should be introduced without a focused test.
+
+The spike must verify:
+- GL context creation and Three.js renderer initialization.
+- A lit test mesh, resize, touch-driven camera movement, and square raycasting.
+- Animation loop cancellation and resource disposal on background/unmount.
+- Context recreation after app resume.
+- Android physical-device and iOS simulator/device behavior.
+
+This is a known integration risk, not evidence that the native 3D renderer has already passed.
