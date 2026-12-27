@@ -12,8 +12,7 @@
       "bundleIdentifier": "al.albkestrel.shahshqip"
     },
     "android": {
-      "package": "al.albkestrel.shahshqip",
-      "edgeToEdgeEnabled": true
+      "package": "al.albkestrel.shahshqip"
     }
   }
 }
