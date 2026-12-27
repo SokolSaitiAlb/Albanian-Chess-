@@ -26,6 +26,8 @@ jobs:
           node-version: 22.13.1
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Chess domain tests
+        run: npm test
       - name: Type-check
         run: npm run typecheck
       - name: Check Expo configuration and dependencies
