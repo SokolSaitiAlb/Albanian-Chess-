@@ -571,7 +571,7 @@ const styles = StyleSheet.create({
     borderColor: "rgba(184,154,96,0.32)",
   },
   errorOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: "rgba(17,16,14,0.88)",
     alignItems: "center",
     justifyContent: "center",
