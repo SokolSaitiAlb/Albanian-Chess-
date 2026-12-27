@@ -47,6 +47,7 @@ SDK 59 is in beta as of this migration baseline; use the latest stable SDK 58 li
 - [x] Expo Doctor: latest completed run passed all 20 checks.
 - [x] Mobile TypeScript check: passed in CI before the native renderer was added.
 - [x] Web type-check, tests and production build: passed in CI.
+- [x] Add native chess-domain tests for initial legal moves, selected-square moves, move application, illegal moves, all promotions and checkmate; run with Node's built-in test runner.
 - [x] Expo SDK 58-compatible GL package selected (`expo-gl ~58.0.4`).
 - [ ] Commit `mobile/package-lock.json`; dependency installation currently uses `npm install`, not reproducible `npm ci`.
 - [ ] Android native build and launch verification.
@@ -60,7 +61,7 @@ The current renderer commit has fresh Mobile CI and web CI runs queued. Do not t
 - [x] Add a native 8×8 board, lighting, procedural placeholder pieces, square raycasting, legal-target highlights and FEN-driven piece placement.
 - [x] Add initial orbit, pinch zoom and two-finger pan gesture handling (M3 remains subject to dedicated interaction QA).
 - [x] Stop the render loop on app background and remount GLView on foreground to request a fresh context.
-- [ ] CI type-check/Expo Doctor for this renderer commit.
+- [ ] Latest CI run for the current branch head (including chess-domain tests, TypeScript and Expo Doctor). Earlier renderer commit `54bed3a` passed mobile CI before the test runner was added.
 - [ ] Android physical-device rendering, GPU lifecycle and performance verification.
 - [ ] iOS simulator/device verification.
 - [ ] Validate visual parity with the original cinematic scene; current pieces remain procedural placeholders, not the six final historical GLB assets.
