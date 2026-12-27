@@ -382,6 +382,7 @@ export function ChessScene3D({
   const layoutRef = useRef({ width: 1, height });
   const [contextKey, setContextKey] = useState(0);
   const [sceneError, setSceneError] = useState<string | null>(null);
+  const multiTouchRef = useRef(false);
   const gestureRef = useRef({
     lastDx: 0,
     lastDy: 0,
@@ -422,6 +423,7 @@ export function ChessScene3D({
     const previousState = { current: AppState.currentState };
     const subscription = AppState.addEventListener("change", (nextState) => {
       if (nextState !== "active") {
+        previousState.current = nextState;
         stopLoop();
         return;
       }
@@ -491,6 +493,7 @@ export function ChessScene3D({
           gestureRef.current.lastDx = 0;
           gestureRef.current.lastDy = 0;
           const touches = touchPoints(event);
+          multiTouchRef.current = touches.length >= 2;
           if (touches.length >= 2) {
             gestureRef.current.lastDistance = distanceBetween(
               touches[0],
@@ -505,6 +508,7 @@ export function ChessScene3D({
         onPanResponderMove: (event, gesture) => {
           const touches = touchPoints(event);
           if (touches.length >= 2) {
+            multiTouchRef.current = true;
             const distance = distanceBetween(touches[0], touches[1]);
             const centroidX = (touches[0].pageX + touches[1].pageX) / 2;
             const centroidY = (touches[0].pageY + touches[1].pageY) / 2;
@@ -527,13 +531,18 @@ export function ChessScene3D({
           gestureRef.current.lastDy = gesture.dy;
         },
         onPanResponderRelease: (event, gesture) => {
-          if (Math.abs(gesture.dx) < 8 && Math.abs(gesture.dy) < 8) {
+          if (
+            !multiTouchRef.current &&
+            Math.abs(gesture.dx) < 8 &&
+            Math.abs(gesture.dy) < 8
+          ) {
             const { width, height: measuredHeight } = layoutRef.current;
             const x = event.nativeEvent.locationX / Math.max(width, 1);
             const y = event.nativeEvent.locationY / Math.max(measuredHeight, 1);
             const square = controllerRef.current?.pickSquare(x, y);
             if (square) propsRef.current.onSquarePress(square);
           }
+          multiTouchRef.current = false;
         },
         onPanResponderTerminate: () => undefined,
         onShouldBlockNativeResponder: () => true,
