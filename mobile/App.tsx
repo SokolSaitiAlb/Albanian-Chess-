@@ -8,6 +8,7 @@ import {
   View,
 } from "react-native";
 import { Chess, type Square } from "chess.js";
+import { ChessScene3D } from "./src/renderer/ChessScene3D";
 import {
   applyLegalMove,
   createInitialGame,
@@ -116,6 +117,16 @@ export default function App() {
           <Text style={styles.status}>{status}</Text>
         </View>
 
+        <Text style={styles.eyebrow}>NATIVE 3D BOARD · TOUCH TO SELECT</Text>
+        <ChessScene3D
+          fen={fen}
+          selectedSquare={selected}
+          legalTargets={legalMoves.map((move) => move.to)}
+          onSquarePress={onSquarePress}
+          height={420}
+        />
+        <Text style={[styles.note, { marginTop: 8 }]}>Drag to orbit · Pinch to zoom · Two-finger drag to pan</Text>
+        <Text style={[styles.eyebrow, { marginTop: 22 }]}>2D DIAGNOSTIC FALLBACK</Text>
         <View style={styles.board} accessibilityLabel="Interactive chessboard">
           {Array.from({ length: 8 }, (_, row) => (
             <View key={row} style={styles.rank}>
