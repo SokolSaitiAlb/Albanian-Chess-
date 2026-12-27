@@ -1,5 +1,4 @@
 import { GLView, type ExpoWebGLRenderingContext } from "expo-gl";
-import { useAppState } from "expo";
 import * as THREE from "three";
 import { Chess, type Square } from "chess.js";
 import {
@@ -14,6 +13,7 @@ import {
   PanResponder,
   PixelRatio,
   StyleSheet,
+  Text,
   View,
   type GestureResponderEvent,
   type LayoutChangeEvent,
@@ -535,7 +535,7 @@ export function ChessScene3D({
             if (square) propsRef.current.onSquarePress(square);
           }
         },
-        onPanResponderTerminate: stopLoop,
+        onPanResponderTerminate: () => undefined,
         onShouldBlockNativeResponder: () => true,
       }),
     [stopLoop],
@@ -553,7 +553,11 @@ export function ChessScene3D({
         msaaSamples={0}
         onContextCreate={onContextCreate}
       />
-      {sceneError ? <View style={styles.errorOverlay} /> : null}
+      {sceneError ? (
+        <View style={styles.errorOverlay}>
+          <Text style={styles.errorText}>{sceneError}</Text>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -568,6 +572,14 @@ const styles = StyleSheet.create({
   },
   errorOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "rgba(17,16,14,0.28)",
+    backgroundColor: "rgba(17,16,14,0.88)",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 20,
+  },
+  errorText: {
+    color: "#e8d8b8",
+    fontSize: 13,
+    textAlign: "center",
   },
 });
