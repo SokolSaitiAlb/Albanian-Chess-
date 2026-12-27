@@ -35,14 +35,19 @@ export function createNativeRenderer(
     getContext: () => gl,
   } as unknown as HTMLCanvasElement;
 
-  const globalScope = globalThis as typeof globalThis & {
-    WebGLRenderingContext?: typeof WebGLRenderingContext;
-  };
-  const originalWebGL1Constructor = globalScope.WebGLRenderingContext;
+  const globalScope = globalThis as unknown as Record<string, unknown>;
+  const originalDescriptor = Object.getOwnPropertyDescriptor(
+    globalScope,
+    "WebGLRenderingContext",
+  );
 
   // This is the narrowly-scoped workaround reproduced by the Expo issue
   // reporter and confirmed by Expo maintainers on Android and iOS.
-  globalScope.WebGLRenderingContext = undefined;
+  Object.defineProperty(globalScope, "WebGLRenderingContext", {
+    configurable: true,
+    writable: true,
+    value: undefined,
+  });
   try {
     const renderer = new THREE.WebGLRenderer({
       canvas,
@@ -59,6 +64,14 @@ export function createNativeRenderer(
     renderer.shadowMap.enabled = false;
     return renderer;
   } finally {
-    globalScope.WebGLRenderingContext = originalWebGL1Constructor;
+    if (originalDescriptor) {
+      Object.defineProperty(
+        globalScope,
+        "WebGLRenderingContext",
+        originalDescriptor,
+      );
+    } else {
+      delete globalScope.WebGLRenderingContext;
+    }
   }
 }
