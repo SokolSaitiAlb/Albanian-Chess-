@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Shah Shqip",
+    "slug": "shah-shqip",
+    "scheme": "shahshqip",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "al.albkestrel.shahshqip"
+    },
+    "android": {
+      "package": "al.albkestrel.shahshqip"
+    }
+  }
+}
