@@ -41,34 +41,44 @@ SDK 59 is in beta as of this migration baseline; use the latest stable SDK 58 li
 - Added promotion selection, undo, restart, and move history.
 - Preserved the original web app unchanged.
 
-## Next phases
+## Phase status (2026-12-27)
 
-### M1 — Dependency and native runtime verification
-- Install dependencies and commit the mobile lockfile.
-- Run Expo Doctor and TypeScript checks.
-- Confirm Android emulator/device launch.
-- Verify iOS simulator build on macOS CI or a maintainer workstation.
+### M1 — Foundation stabilization
+- [x] Expo Doctor: latest completed run passed all 20 checks.
+- [x] Mobile TypeScript check: passed in CI before the native renderer was added.
+- [x] Web type-check, tests and production build: passed in CI.
+- [x] Expo SDK 58-compatible GL package selected (`expo-gl ~58.0.4`).
+- [ ] Commit `mobile/package-lock.json`; dependency installation currently uses `npm install`, not reproducible `npm ci`.
+- [ ] Android native build and launch verification.
+- [ ] iOS simulator/device build verification on macOS.
+
+The current renderer commit has fresh Mobile CI and web CI runs queued. Do not treat those checks as passed until their run conclusions are available.
 
 ### M2 — Three.js native renderer
-- Add the SDK-matched `expo-gl` package using `npx expo install expo-gl`.
-- Implement renderer initialization against the Expo GL context.
-- Port board geometry, lights, pieces, raycasting, and camera controls.
-- Define gesture arbitration between camera movement and square selection.
-- Add renderer teardown, app background pause/resume, and context-loss recovery.
-- Benchmark on physical Android hardware before enabling high-cost effects.
+- [x] Add SDK-matched `expo-gl ~58.0.4`.
+- [x] Add a native Three.js renderer adapter and isolate the SDK 58 WebGL2 `instanceof` workaround to the synchronous renderer constructor.
+- [x] Add a native 8×8 board, lighting, procedural placeholder pieces, square raycasting, legal-target highlights and FEN-driven piece placement.
+- [x] Add initial orbit, pinch zoom and two-finger pan gesture handling (M3 remains subject to dedicated interaction QA).
+- [x] Stop the render loop on app background and remount GLView on foreground to request a fresh context.
+- [ ] CI type-check/Expo Doctor for this renderer commit.
+- [ ] Android physical-device rendering, GPU lifecycle and performance verification.
+- [ ] iOS simulator/device verification.
+- [ ] Validate visual parity with the original cinematic scene; current pieces remain procedural placeholders, not the six final historical GLB assets.
 
-### M3 — Game and persistence
+**Compatibility note:** Expo GL 58.0.4 has a documented WebGL2 `instanceof WebGLRenderingContext` interaction with Three.js r163+. The adapter uses a narrowly scoped constructor workaround; it does not modify Three.js or keep a global override after construction. Re-evaluate and remove it once the upstream Expo fix is included in the selected stable SDK.
+
+### M4 — Game and persistence
 - Extract game session state and typed controller.
 - Add versioned local persistence with expo-sqlite.
 - Test interrupted-game restore and database migrations.
 
-### M4 — Offline AI
+### M5 — Offline AI
 - Evaluate a native-compatible Stockfish build and its GPL-3.0 obligations.
 - Select a worker/native execution strategy that does not block rendering.
 - Validate every engine move through chess.js.
 - Test fully offline on physical Android devices.
 
-### M5 — Assets and release readiness
+### M6 — Historical assets and release QA
 - Archive source concept art and record provenance/usage rights.
 - Produce six role models and two material variants in GLB.
 - Add asset manifest and offline loading.
