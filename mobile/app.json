@@ -14,9 +14,6 @@
     "android": {
       "package": "al.albkestrel.shahshqip",
       "edgeToEdgeEnabled": true
-    },
-    "plugins": [
-      "expo"
-    ]
+    }
   }
 }
